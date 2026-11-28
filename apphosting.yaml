@@ -40,3 +40,25 @@ env:
   - variable: STRIPE_WEBHOOK_SECRET
     secret: stripeWebhookSecret
     availability: [ RUNTIME ]
+  # Order confirmation mail via the shop's Strato mailbox (see modules/mail). The password is a secret;
+  # create it BEFORE this is rolled out, otherwise the rollout fails:
+  #   npx firebase apphosting:secrets:set mailSmtpPassword --project prod
+  - variable: MAIL_SMTP_HOST
+    value: smtp.strato.de
+    availability: [ RUNTIME ]
+  - variable: MAIL_SMTP_PORT
+    value: "465"
+    availability: [ RUNTIME ]
+  - variable: MAIL_SMTP_USER
+    value: bestellungen@gubbycardz.de
+    availability: [ RUNTIME ]
+  - variable: MAIL_FROM
+    value: GubbyCardz <bestellungen@gubbycardz.de>
+    availability: [ RUNTIME ]
+  # Customers' replies go to the address of the Impressum, which is read regularly.
+  - variable: MAIL_REPLY_TO
+    value: gubbycardz@gmail.com
+    availability: [ RUNTIME ]
+  - variable: MAIL_SMTP_PASSWORD
+    secret: mailSmtpPassword
+    availability: [ RUNTIME ]
