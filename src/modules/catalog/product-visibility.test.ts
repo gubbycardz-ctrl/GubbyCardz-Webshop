@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isShopVisible, productSchema, type Product } from "./product";
+import { isShopVisible, productSchema, withVisibility, type Product } from "./product";
 
 const tin: Product = { id: "p1", kind: "sealed", name: "Tin", slug: "tin", gameId: "pokemon" };
 
@@ -17,5 +17,23 @@ describe("isShopVisible", () => {
     expect(productSchema.parse({ ...tin, hidden: true })).toMatchObject({ hidden: true });
     expect(productSchema.parse(tin)).not.toHaveProperty("hidden");
     expect(productSchema.safeParse({ ...tin, hidden: "yes" }).success).toBe(false);
+  });
+});
+
+describe("withVisibility", () => {
+  it("hides a product", () => {
+    expect(withVisibility(tin, false)).toEqual({ ...tin, hidden: true });
+  });
+
+  it("makes a hidden product visible by dropping the flag, like a product created before it existed", () => {
+    const visible = withVisibility({ ...tin, hidden: true }, true);
+    expect(visible).toEqual(tin);
+    expect(visible).not.toHaveProperty("hidden");
+  });
+
+  it("leaves everything else untouched and does not change its input", () => {
+    const hidden: Product = { ...tin, hidden: true };
+    withVisibility(hidden, true);
+    expect(hidden.hidden).toBe(true);
   });
 });

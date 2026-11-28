@@ -55,6 +55,17 @@ export function isShopVisible(product: Product) {
   return product.hidden !== true;
 }
 
+/**
+ * The product with its shop visibility switched. A visible product has no `hidden` field at all
+ * (the same state as every product created before the flag existed), so it is dropped, not set to false.
+ */
+export function withVisibility(product: Product, visible: boolean): Product {
+  if (!visible) return { ...product, hidden: true };
+  const shown = { ...product };
+  delete shown.hidden;
+  return shown;
+}
+
 /** Singles get their number into the URL, because many cards share a name. */
 export function productSlug({ kind, name, collectorNumber }: { kind: ProductKind; name: string; collectorNumber?: string }) {
   return toSlug(kind === "single" ? `${name} ${collectorNumber}` : name);

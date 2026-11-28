@@ -56,6 +56,10 @@ async function ProductWithOffers({ params }: Pick<PageProps<"/admin/produkte/[id
               View in shop
             </Link>
           )}
+          {" · "}
+          <Link href={`/admin/produkte/${product.id}/vorschau`} className="text-brand-blue hover:underline">
+            Preview
+          </Link>
         </p>
       </section>
 

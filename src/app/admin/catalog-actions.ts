@@ -4,6 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   CatalogError,
+  isShopVisible,
   parseCardSetEditForm,
   parseCardSetForm,
   parseGameEditForm,
@@ -13,6 +14,8 @@ import {
   parseOfferInternalsForm,
   parseOfferUpdateForm,
   parseProductUpdateForm,
+  withVisibility,
+  MAX_PAGE_SIZE,
   type FormResult,
 } from "@/modules/catalog";
 import { CATALOG_CACHE_TAG, getCatalogRepository } from "@/modules/catalog/server";
@@ -78,6 +81,28 @@ export async function updateProduct(productId: string, _: FormState, formData: F
   const product = await repository.getProductById(productId);
   if (!product) return { error: "Product not found." };
   return save(parseProductUpdateForm(formFieldsOf(formData), product), (updated) => repository.saveProduct(updated), "Saved.");
+}
+
+/** Publishes the products ticked in the list (they become visible and purchasable). */
+export async function publishProducts(formData: FormData): Promise<void> {
+  await setProductsVisible(formData, true);
+}
+
+/** Hides the ticked products again (back to draft). */
+export async function hideProducts(formData: FormData): Promise<void> {
+  await setProductsVisible(formData, false);
+}
+
+async function setProductsVisible(formData: FormData, visible: boolean) {
+  await requireAdmin();
+  // The ids come from the browser like any other input, so check them and cap their number.
+  const ids = [...new Set(formData.getAll("id").filter(isId))].slice(0, MAX_PAGE_SIZE);
+  if (ids.length === 0) return;
+  const repository = getCatalogRepository();
+  for (const product of await repository.getProductsByIds(ids)) {
+    if (isShopVisible(product) !== visible) await repository.saveProduct(withVisibility(product, visible));
+  }
+  afterCatalogChange();
 }
 
 export async function createOffer(productId: string, _: FormState, formData: FormData): Promise<FormState> {

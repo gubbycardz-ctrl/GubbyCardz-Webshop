@@ -26,7 +26,7 @@ export {
   matchesSetSearch,
   setsOfEra,
 } from "./set-labels";
-export { isShopVisible, productSchema, type Product, type ProductKind } from "./product";
+export { isShopVisible, withVisibility, productSchema, type Product, type ProductKind } from "./product";
 export { offerSchema, isOfferTypeAllowedFor, type Offer, type OfferType } from "./offer";
 export {
   offerInternalsSchema,
