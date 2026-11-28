@@ -42,6 +42,14 @@ describe("parseImportSheet", () => {
     ]);
   });
 
+  it("reads the small-business tax scheme (Kleinunternehmer)", () => {
+    const { rows, errors } = parse(
+      sheet(["sku-kl-1", "X", "Pokémon", "", "Booster Bundle", "Englisch", "Neu/Sealed", n("1"), n("10"), n("20"), "", "", "Kleinunternehmer", "Gewerblich"]),
+    );
+    expect(errors).toEqual([]);
+    expect(rows[0].taxScheme).toBe("smallBusiness");
+  });
+
   it("understands the category and language spellings of the stock list", () => {
     const row = (category: string, language: string) => ["SKU-1", "X", "Pokémon", "", category, language, "Neu/Sealed", n("1"), n("1"), n("2")];
     const parsed = (category: string, language = "Englisch") => parse(sheet(row(category, language))).rows[0];

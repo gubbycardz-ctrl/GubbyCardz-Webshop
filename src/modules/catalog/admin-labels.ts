@@ -44,6 +44,7 @@ export const ADMIN_SEALED_CATEGORIES = {
 } satisfies Record<SealedCategory, string>;
 
 export const ADMIN_TAX_SCHEMES = {
+  smallBusiness: "Small business (§ 19 UStG)",
   standard: "Regular VAT (19 %)",
   margin: "Margin scheme (§ 25a UStG)",
 } satisfies Record<TaxScheme, string>;

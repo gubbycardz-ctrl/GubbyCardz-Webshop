@@ -107,6 +107,7 @@ const LANGUAGE_ALIASES: Partial<Record<CardLanguage, readonly string[]>> = {
 };
 const GRADING_COMPANY_ALIASES: Partial<Record<GradingCompany, readonly string[]>> = { bgs: ["Beckett"] };
 const TAX_SCHEME_ALIASES: Record<TaxScheme, readonly string[]> = {
+  smallBusiness: ["Kleinunternehmer", "§ 19", "Small business"],
   standard: ["Regelbesteuert", "Regel", "19 %", "Standard"],
   margin: ["Differenzbesteuert", "Differenz", "§ 25a", "Margin"],
 };
