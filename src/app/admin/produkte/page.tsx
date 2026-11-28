@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { requireAdmin } from "@/modules/auth/server";
 import { MAX_PAGE_SIZE, describeProductKindAdmin, type Product } from "@/modules/catalog";
 import { getCatalogRepository } from "@/modules/catalog/server";
+import { hideProducts, publishProducts } from "../catalog-actions";
 import { ProductForm } from "../_components/product-form";
 
 export const metadata: Metadata = { title: "Produkte" };
@@ -73,22 +74,35 @@ function ProductList({ products }: { products: Product[] }) {
   if (products.length === 0) return <p className="mt-4 text-foreground/60">No products yet.</p>;
 
   return (
-    <ul className="mt-4 divide-y divide-foreground/10 rounded-xl border border-foreground/10">
-      {products.map((product) => (
-        <li key={product.id}>
-          <Link href={`/admin/produkte/${product.id}`} className="flex justify-between gap-4 px-4 py-3 hover:bg-foreground/5">
-            <span>
-              {product.name}
-              {product.kind === "single" && <span className="text-foreground/60"> · {product.collectorNumber}</span>}
-              {product.hidden && <span className="ml-2 rounded-full bg-foreground/10 px-2 py-0.5 text-xs">Hidden</span>}
-            </span>
-            <span className="text-sm text-foreground/60">
-              {describeProductKindAdmin(product)}
-              {product.kind === "sealed" && !product.category && <span className="text-brand-red"> · Category missing</span>}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    // One form around the list: tick products, then publish or hide them together.
+    <form className="mt-4">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+        <button formAction={publishProducts} className="rounded-lg bg-brand-blue px-3 py-1.5 font-semibold text-white hover:opacity-90">
+          Publish selected
+        </button>
+        <button formAction={hideProducts} className="rounded-lg border border-foreground/20 px-3 py-1.5 font-semibold hover:bg-foreground/5">
+          Hide selected
+        </button>
+        <span className="text-foreground/60">Published products are visible and purchasable in the shop.</span>
+      </div>
+      <ul className="divide-y divide-foreground/10 rounded-xl border border-foreground/10">
+        {products.map((product) => (
+          <li key={product.id} className="flex items-center gap-3 px-4">
+            <input type="checkbox" name="id" value={product.id} aria-label={`Select ${product.name}`} />
+            <Link href={`/admin/produkte/${product.id}`} className="flex flex-1 justify-between gap-4 py-3 hover:bg-foreground/5">
+              <span>
+                {product.name}
+                {product.kind === "single" && <span className="text-foreground/60"> · {product.collectorNumber}</span>}
+                {product.hidden && <span className="ml-2 rounded-full bg-foreground/10 px-2 py-0.5 text-xs">Hidden</span>}
+              </span>
+              <span className="text-sm text-foreground/60">
+                {describeProductKindAdmin(product)}
+                {product.kind === "sealed" && !product.category && <span className="text-brand-red"> · Category missing</span>}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </form>
   );
 }
