@@ -3,6 +3,7 @@ import { describeOffer, describeProductKind, displaySetName, type CardSet, type 
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "@/app/(shop)/price-note";
 import { ProductImage } from "@/app/(shop)/product-image";
+import { NewBadge } from "@/app/(shop)/new-badge";
 import { AddToCartButton } from "./add-to-cart-button";
 
 /**
@@ -15,12 +16,14 @@ export function ProductView({
   cardSet,
   offers,
   preview = false,
+  isNew = false,
 }: {
   product: Product;
   game: Game | null;
   cardSet: CardSet | null;
   offers: Offer[];
   preview?: boolean;
+  isNew?: boolean;
 }) {
   return (
     <>
@@ -29,11 +32,14 @@ export function ProductView({
           ← {game.name}
         </Link>
       )}
-      <div className="mt-4 grid items-start gap-8 md:grid-cols-[2fr_3fr]">
-        <ProductImage imageId={product.imageId} name={product.name} className="aspect-square w-full rounded-2xl border border-foreground/10" />
+      <div className="mt-4 grid items-start gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="relative mx-auto w-full max-w-lg md:max-w-[max(18rem,calc((100vh-14rem)*0.75))]">
+          <ProductImage imageId={product.imageId} name={product.name} className="glow aspect-[3/4] w-full rounded-2xl" />
+          {isNew && <NewBadge className="absolute right-3 top-3 text-sm" />}
+        </div>
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{product.name}</h1>
-          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">{product.name}</h1>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-base">
             <dt className="text-foreground/60">Art</dt>
             <dd>{describeProductKind(product)}</dd>
             {cardSet && (
@@ -58,15 +64,15 @@ export function ProductView({
           {offers.length === 0 ? (
             <p className="mt-3 text-foreground/60">Derzeit ausverkauft.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-foreground/10 rounded-xl border border-foreground/10">
+            <ul className="glow mt-3 divide-y divide-foreground/10 rounded-2xl">
               {offers.map((offer) => (
-                <li key={offer.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
-                  <span className="min-w-48 flex-1">
+                <li key={offer.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-4">
+                  <span className="min-w-40 flex-1 text-lg font-semibold">
                     {describeOffer(offer)}
-                    <span className="block text-sm text-foreground/60">{offer.stock} auf Lager</span>
+                    <span className="block text-sm font-normal text-foreground/60">{offer.stock} auf Lager</span>
                   </span>
                   <span className="ml-auto flex shrink-0 items-center gap-4">
-                    <span className="text-xl font-bold">{formatEuro(offer.priceCents)}</span>
+                    <span className="text-3xl font-extrabold">{formatEuro(offer.priceCents)}</span>
                     {!preview && <AddToCartButton offerId={offer.id} />}
                   </span>
                 </li>
@@ -74,6 +80,12 @@ export function ProductView({
             </ul>
           )}
           {offers.length > 0 && <PriceNote className="mt-3" />}
+          {product.description && (
+            <>
+              <h2 className="mt-8 border-l-4 border-brand-blue pl-3 text-xl font-extrabold uppercase italic tracking-tight">Beschreibung</h2>
+              <p className="mt-3 whitespace-pre-line leading-relaxed">{product.description}</p>
+            </>
+          )}
         </div>
       </div>
     </>

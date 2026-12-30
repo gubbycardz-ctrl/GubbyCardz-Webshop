@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { requireAdmin } from "@/modules/auth/server";
-import { getCatalogRepository } from "@/modules/catalog/server";
+import { isNewProduct } from "@/modules/catalog";
+import { getCatalogRepository, getNewSince } from "@/modules/catalog/server";
 import { ProductView } from "@/app/(shop)/produkte/[slug]/product-view";
 
 export const metadata: Metadata = { title: "Preview" };
@@ -39,7 +40,7 @@ async function Preview({ params }: Pick<PageProps<"/admin/produkte/[id]/vorschau
           ← Back to the product
         </Link>
       </div>
-      <ProductView product={product} game={game} cardSet={cardSet} offers={offers.filter((offer) => offer.stock > 0)} preview />
+      <ProductView product={product} game={game} cardSet={cardSet} offers={offers.filter((offer) => offer.stock > 0)} preview isNew={isNewProduct(product, await getNewSince())} />
     </div>
   );
 }

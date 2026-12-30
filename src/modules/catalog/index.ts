@@ -26,7 +26,7 @@ export {
   matchesSetSearch,
   setsOfEra,
 } from "./set-labels";
-export { isShopVisible, withImage, withVisibility, productSchema, type Product, type ProductKind } from "./product";
+export { MAX_DESCRIPTION_LENGTH, isShopVisible, withImage, withVisibility, productSchema, type Product, type ProductKind } from "./product";
 export { offerSchema, isOfferTypeAllowedFor, type Offer, type OfferType } from "./offer";
 export {
   offerInternalsSchema,
@@ -79,3 +79,6 @@ export {
   type SealedCategory,
 } from "./vocabulary";
 export { MAX_PRODUCT_IMAGE_BYTES, PRODUCT_IMAGE_ID, productImageError, productImageUrl } from "./product-image";
+export { summarizeOffers } from "./offer-summary";
+export { MAX_PHOTO_ZOOM, PHOTO_HEIGHT, PHOTO_WIDTH, defaultPhotoView, framePhoto, type PhotoMode, type PhotoView } from "./photo-frame";
+export { isNewProduct, newSince } from "./new-badge";

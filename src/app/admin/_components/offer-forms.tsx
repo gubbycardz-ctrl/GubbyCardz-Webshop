@@ -89,7 +89,7 @@ export function OfferFields({ productKind }: { productKind: ProductKind }) {
         <input name="stock" required type="number" min={0} step={1} defaultValue={1} className={inputClass} />
       </Field>
       <TaxSchemeField />
-      <InternalsFields />
+      <InternalsFields defaultOrigin="commercial" />
     </>
   );
 }
@@ -127,7 +127,7 @@ export function OfferRow({ offer, internals = {} }: { offer: Offer; internals?: 
 }
 
 /** Internal only – the shop never shows these. */
-function InternalsFields({ internals = {}, compact = false }: { internals?: OfferInternals; compact?: boolean }) {
+function InternalsFields({ internals = {}, compact = false, defaultOrigin }: { internals?: OfferInternals; compact?: boolean; defaultOrigin?: string }) {
   const width = compact ? "w-32" : "";
   return (
     <>
@@ -145,7 +145,7 @@ function InternalsFields({ internals = {}, compact = false }: { internals?: Offe
         />
       </Field>
       <Field label="Origin (internal)">
-        <Options name="origin" options={ADMIN_PURCHASE_ORIGINS} defaultValue={internals.origin} placeholder="– choose –" required />
+        <Options name="origin" options={ADMIN_PURCHASE_ORIGINS} defaultValue={internals.origin ?? defaultOrigin} placeholder="– choose –" required />
       </Field>
       <Field label="Storage location (internal)">
         <input name="storageLocation" maxLength={MAX_STORAGE_LOCATION_LENGTH} defaultValue={internals.storageLocation} placeholder="e.g. Shelf A3" className={`${inputClass} ${width}`} />

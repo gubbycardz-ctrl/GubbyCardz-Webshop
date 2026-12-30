@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { getCatalogRepository } from "./default-repository";
 import { isShopVisible } from "./product";
 import { pickRecommendations } from "./recommendations";
+import { newSince } from "./new-badge";
 
 // Read-side for the shop pages. Cached for minutes so repeated visits (and bots)
 // do not turn into Firestore reads. Stock shown here may lag slightly; checkout
@@ -84,4 +85,11 @@ export async function getAvailableOffers(productId: string) {
   cacheTag(CATALOG_CACHE_TAG);
   const offers = await repository().listOffers(productId);
   return offers.filter((offer) => offer.stock > 0);
+}
+
+// The clock may only be read inside a cache during prerendering; an hour is exact enough for a badge.
+export async function getNewSince() {
+  "use cache";
+  cacheLife("hours");
+  return newSince(new Date());
 }

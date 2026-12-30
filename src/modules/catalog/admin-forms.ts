@@ -31,6 +31,7 @@ export const FIELD_LABELS: Record<string, string> = {
   status: "Status",
   kind: "Product type",
   hidden: "Visibility",
+  description: "Description",
   collectorNumber: "Number",
   rarity: "Rarity",
   type: "Offer type",
@@ -117,6 +118,8 @@ export function parseProductForm(
     // A ticked checkbox sends a value, an unticked one nothing: forms that do not know the
     // field keep creating visible products, as before.
     ...(text(fields.hidden) && { hidden: true }),
+    // Browsers send line breaks as CR LF; store plain line feeds, so the length limit matches what was typed.
+    ...(text(fields.description) && { description: text(fields.description).replaceAll("\r\n", "\n") }),
   };
 
   const slug = productSlug({ kind, name, collectorNumber });

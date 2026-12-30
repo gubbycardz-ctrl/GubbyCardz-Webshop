@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { describeProductKind, type Product } from "@/modules/catalog";
-import { getAvailableOffers, getCardSet, getGame, getProduct } from "@/modules/catalog/server";
+import { describeProductKind, isNewProduct, type Product } from "@/modules/catalog";
+import { getAvailableOffers, getCardSet, getGame, getNewSince, getProduct } from "@/modules/catalog/server";
 import { ProductView } from "./product-view";
 
 export async function generateMetadata({ params }: PageProps<"/produkte/[slug]">): Promise<Metadata> {
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/produkte/[slug]">
 
 export default function ProductPage({ params }: PageProps<"/produkte/[slug]">) {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10">
+    <main className="mx-auto w-full max-w-7xl px-4 py-10">
       <Suspense fallback={<p className="text-foreground/60">Produkt wird geladen …</p>}>
         <ProductDetails params={params} />
       </Suspense>
@@ -38,7 +38,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/produkte/[slug]">, "p
     getAvailableOffers(product.id),
   ]);
 
-  return <ProductView product={product} game={game} cardSet={cardSet} offers={offers} />;
+  return <ProductView isNew={isNewProduct(product, await getNewSince())} product={product} game={game} cardSet={cardSet} offers={offers} />;
 }
 
 function setOf(product: Product) {
