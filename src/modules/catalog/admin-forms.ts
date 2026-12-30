@@ -154,7 +154,10 @@ export function parseNewProductForm(
 
 /** Edits an existing product. The kind stays fixed, because its offers were made for that kind. */
 export function parseProductUpdateForm(fields: FormFields, product: Product): FormResult<Product> {
-  return parseProductForm({ ...fields, kind: product.kind }, { id: product.id, createdAt: product.createdAt });
+  const parsed = parseProductForm({ ...fields, kind: product.kind }, { id: product.id, createdAt: product.createdAt });
+  // The photo is changed by its own upload, so editing the details keeps it.
+  if (!parsed.ok || !product.imageId) return parsed;
+  return { ok: true, value: { ...parsed.value, imageId: product.imageId } };
 }
 
 export function parseOfferForm(fields: FormFields, ids: { id: string; productId: string }): FormResult<Offer> {

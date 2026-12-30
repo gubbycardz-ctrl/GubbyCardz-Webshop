@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "emulators": "firebase emulators:start --project demo-gubbycardz",
     "test": "vitest run --project unit",
-    "test:integration": "firebase emulators:exec --only firestore --project demo-gubbycardz \"vitest run --project integration\"",
+    "test:integration": "firebase emulators:exec --only firestore,storage --project demo-gubbycardz \"vitest run --project integration\"",
     "test:e2e": "firebase emulators:exec --only firestore,auth --project demo-gubbycardz \"npm run seed && playwright test\"",
     "seed": "tsx scripts/seed-emulator.ts"
   },

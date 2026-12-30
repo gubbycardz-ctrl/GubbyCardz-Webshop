@@ -26,7 +26,7 @@ export {
   matchesSetSearch,
   setsOfEra,
 } from "./set-labels";
-export { isShopVisible, withVisibility, productSchema, type Product, type ProductKind } from "./product";
+export { isShopVisible, withImage, withVisibility, productSchema, type Product, type ProductKind } from "./product";
 export { offerSchema, isOfferTypeAllowedFor, type Offer, type OfferType } from "./offer";
 export {
   offerInternalsSchema,
@@ -78,3 +78,4 @@ export {
   type GradingCompany,
   type SealedCategory,
 } from "./vocabulary";
+export { MAX_PRODUCT_IMAGE_BYTES, PRODUCT_IMAGE_ID, productImageError, productImageUrl } from "./product-image";

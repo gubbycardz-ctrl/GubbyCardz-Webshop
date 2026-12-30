@@ -2,7 +2,7 @@ import Link from "next/link";
 import { describeOffer, describeProductKind, displaySetName, type CardSet, type Game, type Offer, type Product } from "@/modules/catalog";
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "@/app/(shop)/price-note";
-import { ProductImagePlaceholder } from "@/app/(shop)/product-image";
+import { ProductImage } from "@/app/(shop)/product-image";
 import { AddToCartButton } from "./add-to-cart-button";
 
 /**
@@ -30,7 +30,7 @@ export function ProductView({
         </Link>
       )}
       <div className="mt-4 grid items-start gap-8 md:grid-cols-[2fr_3fr]">
-        <ProductImagePlaceholder className="aspect-square w-full rounded-2xl border border-foreground/10" />
+        <ProductImage imageId={product.imageId} name={product.name} className="aspect-square w-full rounded-2xl border border-foreground/10" />
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{product.name}</h1>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">

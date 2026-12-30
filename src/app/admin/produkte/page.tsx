@@ -5,6 +5,7 @@ import { requireAdmin } from "@/modules/auth/server";
 import { MAX_PAGE_SIZE, describeProductKindAdmin, type Product } from "@/modules/catalog";
 import { getCatalogRepository } from "@/modules/catalog/server";
 import { hideProducts, publishProducts } from "../catalog-actions";
+import { ProductImage } from "@/app/(shop)/product-image";
 import { ProductForm } from "../_components/product-form";
 
 export const metadata: Metadata = { title: "Produkte" };
@@ -89,6 +90,7 @@ function ProductList({ products }: { products: Product[] }) {
         {products.map((product) => (
           <li key={product.id} className="flex items-center gap-3 px-4">
             <input type="checkbox" name="id" value={product.id} aria-label={`Select ${product.name}`} />
+            <ProductImage imageId={product.imageId} name="" className="size-10 shrink-0 rounded-md" />
             <Link href={`/admin/produkte/${product.id}`} className="flex flex-1 justify-between gap-4 py-3 hover:bg-foreground/5">
               <span>
                 {product.name}
