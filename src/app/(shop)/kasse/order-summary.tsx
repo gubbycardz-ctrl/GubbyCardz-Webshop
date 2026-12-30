@@ -1,5 +1,4 @@
-import type { Order, ShippingAddress } from "@/modules/orders";
-import { TAX_NOTE } from "@/modules/pricing";
+import { marginMark, taxSummary, type Order, type ShippingAddress } from "@/modules/orders";
 import { SHIPPING_COUNTRIES } from "@/modules/shipping";
 import { formatEuro } from "@/shared/money";
 
@@ -14,6 +13,7 @@ export function OrderItems({ order }: { order: Order }) {
           <li key={line.offerId} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-3">
             <span className="min-w-48 flex-1">
               {line.quantity}× {line.productName}
+              {marginMark(line)}
               <span className="block text-sm text-foreground/60">
                 {line.description} · {formatEuro(line.unitPriceCents)} pro Stück
               </span>
@@ -30,7 +30,11 @@ export function OrderItems({ order }: { order: Order }) {
         <dt className="text-lg font-semibold">Gesamtsumme</dt>
         <dd className="text-lg font-semibold">{formatEuro(order.totalCents)}</dd>
       </dl>
-      <p className="mt-2 text-right text-sm text-foreground/60">{TAX_NOTE}</p>
+      {taxSummary(order).map((note) => (
+        <p key={note} className="mt-2 text-right text-sm text-foreground/60">
+          {note}
+        </p>
+      ))}
     </>
   );
 }

@@ -31,7 +31,7 @@ describe("buildOrder", () => {
         createdAt: "2026-10-23T12:00:00.000Z",
         email: "kunde@example.com",
         shippingAddress: customer.shippingAddress,
-        lines: [{ offerId: "o1", productId: "p1", productName: "Glurak ex", description: "Deutsch · Near Mint (NM)", unitPriceCents: 11999, quantity: 2 }],
+        lines: [{ offerId: "o1", productId: "p1", productName: "Glurak ex", description: "Deutsch · Near Mint (NM)", unitPriceCents: 11999, quantity: 2, taxScheme: "standard" }],
         subtotalCents: 23998,
         shippingCents: 769,
         totalCents: 24767,

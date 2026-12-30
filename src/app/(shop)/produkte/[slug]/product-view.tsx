@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { describeOffer, describeProductKind, displaySetName, type CardSet, type Game, type Offer, type Product } from "@/modules/catalog";
+import { MARGIN_NOTE, saleTaxScheme } from "@/modules/pricing";
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "@/app/(shop)/price-note";
 import { ProductImage } from "@/app/(shop)/product-image";
@@ -70,6 +71,9 @@ export function ProductView({
                   <span className="min-w-40 flex-1 text-lg font-semibold">
                     {describeOffer(offer)}
                     <span className="block text-sm font-normal text-foreground/60">{offer.stock} auf Lager</span>
+                    {saleTaxScheme(offer.taxScheme) === "margin" && (
+                      <span className="block text-xs font-normal text-foreground/60">{MARGIN_NOTE}</span>
+                    )}
                   </span>
                   <span className="ml-auto flex shrink-0 items-center gap-4">
                     <span className="text-3xl font-extrabold">{formatEuro(offer.priceCents)}</span>

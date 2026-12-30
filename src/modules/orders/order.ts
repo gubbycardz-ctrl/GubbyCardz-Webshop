@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { MAX_CART_LINES } from "@/modules/cart";
 import { SHIPPING_COUNTRY_CODES } from "@/modules/shipping";
+import { TAX_SCHEMES, type TaxScheme } from "@/modules/pricing";
+
+const TAX_SCHEME_KEYS = Object.keys(TAX_SCHEMES) as [TaxScheme, ...TaxScheme[]];
 
 // An order is a snapshot: names and prices are copied in, so later catalog
 // changes never alter what the customer bought.
@@ -24,6 +27,8 @@ export const orderLineSchema = z.object({
   description: z.string(),
   unitPriceCents: z.int().positive(),
   quantity: z.int().positive(),
+  // How this line is taxed, fixed at ordering time. Orders without it were placed as a small business.
+  taxScheme: z.enum(TAX_SCHEME_KEYS).optional(),
 });
 
 export const shippingAddressSchema = z.object({
