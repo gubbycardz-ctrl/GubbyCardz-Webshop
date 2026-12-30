@@ -37,7 +37,7 @@ export function ProductForm({
   const { state, pending, onSubmit } = useAdminForm(product ? updateProduct.bind(null, product.id) : createProduct, {
     resetOnSuccess: !product,
   });
-  const [kind, setKind] = useState<ProductKind>(product?.kind ?? "single");
+  const [kind, setKind] = useState<ProductKind>(product?.kind ?? "sealed");
   const [withOffer, setWithOffer] = useState(!product);
   const [gameId, setGameId] = useState(product ? (product.gameId ?? "") : (defaultGameId ?? games[0]?.id ?? ""));
   const setsOfGame = sets.filter((set) => set.gameId === gameId);
@@ -145,7 +145,8 @@ export function ProductForm({
         </>
       )}
       <label className="flex items-start gap-2 text-sm sm:col-span-2">
-        <input type="checkbox" name="hidden" defaultChecked={product?.hidden === true} className="mt-1" />
+        {/* New products start as drafts, so nothing goes public half finished. */}
+        <input type="checkbox" name="hidden" defaultChecked={product ? product.hidden === true : true} className="mt-1" />
         <span>
           Hidden in the shop (draft)
           <span className="block text-foreground/60">Not visible and not purchasable – only here in the admin area.</span>

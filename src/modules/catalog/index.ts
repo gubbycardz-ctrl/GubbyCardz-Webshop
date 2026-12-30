@@ -79,3 +79,4 @@ export {
   type SealedCategory,
 } from "./vocabulary";
 export { MAX_PRODUCT_IMAGE_BYTES, PRODUCT_IMAGE_ID, productImageError, productImageUrl } from "./product-image";
+export { summarizeOffers } from "./offer-summary";
