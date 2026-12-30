@@ -18,5 +18,6 @@ export {
   getProduct,
   getProductsOfGame,
   getRecommendedProducts,
+  getNewSince,
 } from "./cached-queries";
 export { createFirebaseProductImageStore, type ProductImageStore } from "./product-image-store";

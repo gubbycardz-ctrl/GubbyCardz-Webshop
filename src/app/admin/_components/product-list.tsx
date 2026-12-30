@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type ChangeEvent } from "react";
+import { useState, useTransition } from "react";
 import { formatEuro } from "@/shared/money";
 import { ProductImage } from "@/app/(shop)/product-image";
 import { hideProducts, publishProducts } from "../catalog-actions";
 import { uploadProductImage } from "../image-actions";
 import { inputClass } from "./form-kit";
-import { toSmallJpeg } from "./shrink-image";
+import { usePhotoEditor } from "./photo-editor";
 
 export type ProductRow = {
   id: string;
@@ -99,36 +99,31 @@ function PhotoButton({ product }: { product: ProductRow }) {
   const [error, setError] = useState<string>();
   const [pending, startTransition] = useTransition();
 
-  function upload(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-    if (!file) return;
+  const { choose, editor } = usePhotoEditor(upload, setError);
+
+  function upload(photo: Blob) {
     startTransition(async () => {
-      try {
-        const data = new FormData();
-        data.set("image", await toSmallJpeg(file), "product.jpg");
-        setError((await uploadProductImage(product.id, data)).error);
-      } catch {
-        setError("This file cannot be read as an image.");
-      }
-      input.value = "";
+      const data = new FormData();
+      data.set("image", photo, "product.jpg");
+      setError((await uploadProductImage(product.id, data)).error);
     });
   }
 
   return (
     <span className="flex shrink-0 flex-col items-center py-2">
       <label className="relative cursor-pointer rounded-lg focus-within:outline-2 focus-within:outline-brand-blue">
-        <ProductImage imageId={product.imageId} name="" className="size-14 rounded-lg border border-foreground/15" />
+        <ProductImage imageId={product.imageId} name="" className="aspect-[3/4] w-12 rounded-lg border border-foreground/15" />
         <span className="absolute -bottom-1 -right-1 flex size-5 items-center justify-center rounded-full bg-brand-blue text-sm leading-none text-white">
           {pending ? "…" : "+"}
         </span>
-        <input type="file" accept="image/*" onChange={upload} disabled={pending} className="sr-only" aria-label={`Photo of ${product.name}`} />
+        <input type="file" accept="image/*" onChange={choose} disabled={pending} className="sr-only" aria-label={`Photo of ${product.name}`} />
       </label>
       {error && (
         <span role="alert" className="max-w-24 pt-1 text-center text-xs text-brand-red">
           {error}
         </span>
       )}
+      {editor}
     </span>
   );
 }

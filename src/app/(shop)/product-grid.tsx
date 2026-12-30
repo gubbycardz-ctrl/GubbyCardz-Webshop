@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { describeProductKind, rarityTier, type Game, type Product, type RarityTier } from "@/modules/catalog";
-import { getAvailableOffers } from "@/modules/catalog/server";
+import { describeProductKind, isNewProduct, rarityTier, type Game, type Product, type RarityTier } from "@/modules/catalog";
+import { getAvailableOffers, getNewSince } from "@/modules/catalog/server";
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "./price-note";
 import { HoloCard } from "./holo-card";
 import { ProductImage } from "./product-image";
+import { NewBadge } from "./new-badge";
 
 // Frame of a tile by estimated rarity (single cards only; everything else is "common").
 const TIER_FRAMES: Record<RarityTier, string> = {
@@ -46,6 +47,7 @@ async function ProductCard({ product, gameName }: { product: Product; gameName?:
   const offers = await getAvailableOffers(product.id);
   // Offers come sorted by price, cheapest first.
   const [cheapest] = offers;
+  const isNew = isNewProduct(product, await getNewSince());
   const hasSeveralPrices = offers.some((offer) => offer.priceCents !== cheapest.priceCents);
 
   const tier = product.kind === "single" ? rarityTier(product.rarity) : "common";
@@ -54,10 +56,11 @@ async function ProductCard({ product, gameName }: { product: Product; gameName?:
     <HoloCard className="h-full rounded-xl">
       <Link
         href={`/produkte/${product.slug}`}
-        className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-background transition hover:shadow-lg ${TIER_FRAMES[tier]}`}
+        className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-background transition hover:shadow-lg ${TIER_FRAMES[tier]} ${isNew ? "glow-pulse" : "hover:glow"}`}
       >
         <span className="relative block">
-          <ProductImage imageId={product.imageId} name={product.name} className="aspect-[4/3] w-full" />
+          <ProductImage imageId={product.imageId} name={product.name} className="aspect-[3/4] w-full" />
+          {isNew && <NewBadge className="absolute right-2 top-2" />}
           {!cheapest && (
             <span className="absolute left-2 top-2 rounded-full bg-foreground px-2.5 py-0.5 text-xs font-semibold text-background">
               Ausverkauft

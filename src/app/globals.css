@@ -78,6 +78,45 @@ body {
   animation: float 5s ease-in-out infinite;
 }
 
+/* Red-to-blue light frame. Pulses slowly (never flashing) on new products. */
+.glow {
+  box-shadow:
+    -6px 0 24px -8px var(--brand-red),
+    6px 0 24px -8px var(--brand-blue),
+    0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent);
+}
+
+@keyframes glow-pulse {
+  50% {
+    box-shadow:
+      -8px 0 30px -6px var(--brand-blue),
+      8px 0 30px -6px var(--brand-red);
+  }
+}
+
+.glow-pulse {
+  box-shadow:
+    -6px 0 22px -8px var(--brand-red),
+    6px 0 22px -8px var(--brand-blue);
+  animation: glow-pulse 3.5s ease-in-out infinite;
+}
+
+.hover\:glow:hover {
+  box-shadow:
+    -6px 0 24px -8px var(--brand-red),
+    6px 0 24px -8px var(--brand-blue);
+}
+
+@keyframes badge-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .holo-card {
     transform: none;
@@ -87,7 +126,9 @@ body {
     display: none;
   }
   .rise-in,
-  .float {
+  .float,
+  .glow-pulse,
+  .badge-pulse {
     animation: none;
   }
 }

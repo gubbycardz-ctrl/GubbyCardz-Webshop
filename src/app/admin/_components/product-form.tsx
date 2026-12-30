@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ADMIN_PRODUCT_KINDS,
   ADMIN_SEALED_CATEGORIES,
+  MAX_DESCRIPTION_LENGTH,
   describeCardSet,
   eraOptions,
   groupSetsByEra,
@@ -144,6 +145,18 @@ export function ProductForm({
           </Field>
         </>
       )}
+      <div className="sm:col-span-2">
+        <Field label="Description (shown in the shop, so write it in German)">
+          <textarea
+            name="description"
+            rows={4}
+            maxLength={MAX_DESCRIPTION_LENGTH}
+            defaultValue={product?.description}
+            placeholder="z. B. Originalversiegelt, 6 Booster, sofort lieferbar"
+            className={inputClass}
+          />
+        </Field>
+      </div>
       <label className="flex items-start gap-2 text-sm sm:col-span-2">
         {/* New products start as drafts, so nothing goes public half finished. */}
         <input type="checkbox" name="hidden" defaultChecked={product ? product.hidden === true : true} className="mt-1" />

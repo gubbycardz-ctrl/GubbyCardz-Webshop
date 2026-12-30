@@ -1,40 +1,34 @@
 "use client";
 
-import { useState, useTransition, type ChangeEvent } from "react";
+import { useState, useTransition } from "react";
 import { ProductImage } from "@/app/(shop)/product-image";
 import type { FormState } from "../catalog-actions";
 import { removeProductImage, uploadProductImage } from "../image-actions";
 import { FormMessage } from "./form-kit";
-import { toSmallJpeg } from "./shrink-image";
+import { usePhotoEditor } from "./photo-editor";
 
-/** Pick a photo (or take one on the phone): it is shrunk here and uploaded right away. */
+/** Pick a photo (or take one on the phone), set the crop, and it is uploaded. */
 export function ImageUpload({ productId, imageId, name }: { productId: string; imageId?: string; name: string }) {
   const [state, setState] = useState<FormState>({});
   const [pending, startTransition] = useTransition();
 
-  function upload(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-    if (!file) return;
+  const { choose, editor } = usePhotoEditor(upload, (error) => setState({ error }));
+
+  function upload(photo: Blob) {
     startTransition(async () => {
-      try {
-        const data = new FormData();
-        data.set("image", await toSmallJpeg(file), "product.jpg");
-        setState(await uploadProductImage(productId, data));
-      } catch {
-        setState({ error: "This file cannot be read as an image. Use a JPEG or PNG photo." });
-      }
-      input.value = "";
+      const data = new FormData();
+      data.set("image", photo, "product.jpg");
+      setState(await uploadProductImage(productId, data));
     });
   }
 
   return (
     <div className="flex flex-wrap items-start gap-4">
-      <ProductImage imageId={imageId} name={name} className="size-40 rounded-xl border border-foreground/10" />
+      <ProductImage imageId={imageId} name={name} className="aspect-[3/4] w-40 rounded-xl border border-foreground/10" />
       <div className="flex flex-col items-start gap-3 text-sm">
         <label className="flex flex-col gap-1">
           <span className="text-foreground/70">{imageId ? "Replace the photo" : "Add a photo"}</span>
-          <input type="file" accept="image/*" onChange={upload} disabled={pending} />
+          <input type="file" accept="image/*" onChange={choose} disabled={pending} />
         </label>
         {imageId && (
           <button
@@ -48,6 +42,7 @@ export function ImageUpload({ productId, imageId, name }: { productId: string; i
         )}
         {pending ? <p>Working …</p> : <FormMessage state={state} />}
       </div>
+      {editor}
     </div>
   );
 }

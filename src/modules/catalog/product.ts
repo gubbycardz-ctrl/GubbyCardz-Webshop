@@ -4,6 +4,8 @@ import { PRODUCT_IMAGE_ID } from "./product-image";
 import { toSlug } from "./slug";
 import { SEALED_CATEGORIES, keysOf } from "./vocabulary";
 
+export const MAX_DESCRIPTION_LENGTH = 2000;
+
 // A product is *what* exists (e.g. "Charizard ex 199/165"). Price, stock,
 // condition and language belong to the offers for that product.
 const productBase = z.object({
@@ -18,6 +20,8 @@ const productBase = z.object({
   hidden: z.boolean().optional(),
   // The photo in storage (see product-image.ts). Optional: without one the shop shows the logo.
   imageId: z.string().regex(PRODUCT_IMAGE_ID).optional(),
+  // Free text for the product page, shown as plain text (never as HTML).
+  description: z.string().trim().max(MAX_DESCRIPTION_LENGTH).optional(),
 });
 
 const singleCardSchema = productBase.extend({

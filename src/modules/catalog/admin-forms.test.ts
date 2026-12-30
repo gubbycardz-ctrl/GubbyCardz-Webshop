@@ -326,3 +326,20 @@ describe("parseProductUpdateForm and the photo", () => {
     expect(parsed).toMatchObject({ ok: true, value: { name: "New name", imageId } });
   });
 });
+
+describe("product description", () => {
+  const fields = { kind: "sealed", name: "Tin", gameId: "pokemon", category: "tin" };
+
+  it("is stored with plain line breaks", () => {
+    expect(parseProductForm({ ...fields, description: "Zeile 1\r\nZeile 2" }, { id: "p1" })).toMatchObject({
+      ok: true,
+      value: { description: "Zeile 1\nZeile 2" },
+    });
+  });
+
+  it("is left out when empty and refused when too long", () => {
+    const empty = parseProductForm({ ...fields, description: "  " }, { id: "p1" });
+    expect(empty.ok && "description" in empty.value).toBe(false);
+    expect(parseProductForm({ ...fields, description: "a".repeat(2001) }, { id: "p1" }).ok).toBe(false);
+  });
+});
