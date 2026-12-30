@@ -20,6 +20,10 @@ env:
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
     value: gubbycardz-80976
     availability: [ BUILD ]
+  # Cloud Storage bucket for product photos (Firebase console → Storage shows the name).
+  - variable: STORAGE_BUCKET
+    value: gubbycardz-80976.firebasestorage.app
+    availability: [ RUNTIME ]
   # Public base URL for sitemap.xml, robots.txt and canonical links.
   # Change here when the shop moves to its own domain.
   - variable: SITE_URL

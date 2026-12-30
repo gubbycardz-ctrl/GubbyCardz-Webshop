@@ -314,3 +314,15 @@ describe("parseCardSetEditForm", () => {
     expect(parseCardSetEditForm({ ...fields, setType: "huge" }, synced).ok).toBe(false);
   });
 });
+
+describe("parseProductUpdateForm and the photo", () => {
+  const imageId = "0b8f7c2e-1d2a-4f3b-9c4d-5e6f7a8b9c0d";
+
+  it("keeps the photo when the details are edited", () => {
+    const parsed = parseProductUpdateForm(
+      { name: "New name", gameId: "pokemon", category: "tin" },
+      { id: "p1", kind: "sealed", name: "Tin", slug: "tin", gameId: "pokemon", imageId },
+    );
+    expect(parsed).toMatchObject({ ok: true, value: { name: "New name", imageId } });
+  });
+});

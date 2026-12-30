@@ -7,6 +7,7 @@ import { describeProductKindAdmin } from "@/modules/catalog";
 import { getCatalogRepository } from "@/modules/catalog/server";
 import { deleteProduct } from "../../catalog-actions";
 import { DeleteButton } from "../../_components/delete-button";
+import { ImageUpload } from "../../_components/image-upload";
 import { OfferForm, OfferRow } from "../../_components/offer-forms";
 import { ProductForm } from "../../_components/product-form";
 
@@ -61,6 +62,13 @@ async function ProductWithOffers({ params }: Pick<PageProps<"/admin/produkte/[id
             Preview
           </Link>
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-semibold">Photo</h2>
+        <div className="mt-3">
+          <ImageUpload productId={product.id} imageId={product.imageId} name={product.name} />
+        </div>
       </section>
 
       <section>

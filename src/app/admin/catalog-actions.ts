@@ -18,7 +18,7 @@ import {
   MAX_PAGE_SIZE,
   type FormResult,
 } from "@/modules/catalog";
-import { CATALOG_CACHE_TAG, getCatalogRepository } from "@/modules/catalog/server";
+import { CATALOG_CACHE_TAG, createFirebaseProductImageStore, getCatalogRepository } from "@/modules/catalog/server";
 import { requireAdmin } from "@/modules/auth/server";
 import { formFieldsOf } from "@/shared/form-validation";
 
@@ -157,6 +157,9 @@ export async function deleteProduct(productId: unknown): Promise<FormState> {
   const repository = getCatalogRepository();
   const product = await repository.getProductById(productId);
   const state = await remove(() => repository.deleteProduct(productId));
+  if (!state.error && product?.imageId) {
+    await createFirebaseProductImageStore().delete(product.imageId).catch((error) => console.warn("Product image not deleted:", error));
+  }
   // The product page no longer exists, so go back to the list it came from.
   if (!state.error) redirect(`/admin/produkte?filter=${product?.gameId ?? "zubehoer"}`);
   return state;

@@ -4,7 +4,7 @@ import { getAvailableOffers } from "@/modules/catalog/server";
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "./price-note";
 import { HoloCard } from "./holo-card";
-import { ProductImagePlaceholder } from "./product-image";
+import { ProductImage } from "./product-image";
 
 // Frame of a tile by estimated rarity (single cards only; everything else is "common").
 const TIER_FRAMES: Record<RarityTier, string> = {
@@ -57,7 +57,7 @@ async function ProductCard({ product, gameName }: { product: Product; gameName?:
         className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-background transition hover:shadow-lg ${TIER_FRAMES[tier]}`}
       >
         <span className="relative block">
-          <ProductImagePlaceholder className="aspect-[4/3] w-full" />
+          <ProductImage imageId={product.imageId} name={product.name} className="aspect-[4/3] w-full" />
           {!cheapest && (
             <span className="absolute left-2 top-2 rounded-full bg-foreground px-2.5 py-0.5 text-xs font-semibold text-background">
               Ausverkauft

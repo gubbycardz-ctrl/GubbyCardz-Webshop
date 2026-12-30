@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { slugSchema } from "./game";
+import { PRODUCT_IMAGE_ID } from "./product-image";
 import { toSlug } from "./slug";
 import { SEALED_CATEGORIES, keysOf } from "./vocabulary";
 
@@ -15,6 +16,8 @@ const productBase = z.object({
   // A hidden product (a draft) stays in the catalog and in the admin area, but the shop neither
   // shows nor sells it. Optional and "absent = visible", so all existing products stay public.
   hidden: z.boolean().optional(),
+  // The photo in storage (see product-image.ts). Optional: without one the shop shows the logo.
+  imageId: z.string().regex(PRODUCT_IMAGE_ID).optional(),
 });
 
 const singleCardSchema = productBase.extend({
@@ -64,6 +67,13 @@ export function withVisibility(product: Product, visible: boolean): Product {
   const shown = { ...product };
   delete shown.hidden;
   return shown;
+}
+
+/** The product with another photo, or with none. */
+export function withImage(product: Product, imageId?: string): Product {
+  const changed = { ...product, imageId };
+  if (!imageId) delete changed.imageId;
+  return changed;
 }
 
 /** Singles get their number into the URL, because many cards share a name. */
