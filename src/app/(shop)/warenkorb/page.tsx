@@ -6,6 +6,7 @@ import type { PricedCartLine } from "@/modules/cart";
 import { getPricedCart } from "@/modules/cart/server";
 import { maxOrderValueMessage } from "@/modules/orders";
 import { exceedsMaxOrderValue } from "@/modules/shipping";
+import { MARGIN_NOTE, saleTaxScheme } from "@/modules/pricing";
 import { formatEuro } from "@/shared/money";
 import { PriceNote } from "@/app/(shop)/price-note";
 import { changeQuantity, removeFromCart } from "./actions";
@@ -101,6 +102,7 @@ function CartLineItem({ line }: { line: PricedCartLine }) {
         <span className="block text-sm text-foreground/60">
           {describeProductKind(product)} · {describeOffer(offer)} · {formatEuro(offer.priceCents)} pro Stück
         </span>
+        {saleTaxScheme(offer.taxScheme) === "margin" && <span className="block text-xs text-foreground/60">{MARGIN_NOTE}</span>}
         {line.issue === "reduced" && (
           <span className="block text-sm text-brand-red">Nur noch {offer.stock} auf Lager – Menge angepasst.</span>
         )}

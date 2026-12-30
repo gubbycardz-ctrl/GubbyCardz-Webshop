@@ -1,7 +1,7 @@
 import { SHIPPING_COUNTRIES } from "@/modules/shipping";
-import { TAX_NOTE } from "@/modules/pricing";
 import { formatEuro } from "@/shared/money";
 import { orderNumber, type Order } from "./order";
+import { marginMark, taxSummary } from "./tax-summary";
 
 export type OrderConfirmation = { subject: string; text: string; html: string };
 
@@ -13,7 +13,7 @@ export type OrderConfirmation = { subject: string; text: string; html: string };
 export function orderConfirmation(order: Order, siteUrl: string): OrderConfirmation {
   const number = orderNumber(order.id);
   const lines = order.lines.map((line) => ({
-    title: `${line.quantity}× ${line.productName}`,
+    title: `${line.quantity}× ${line.productName}${marginMark(line)}`,
     detail: line.description,
     price: formatEuro(line.unitPriceCents * line.quantity),
   }));
@@ -39,7 +39,7 @@ export function orderConfirmation(order: Order, siteUrl: string): OrderConfirmat
     ...lines.map((line) => `- ${line.title}${line.detail ? ` (${line.detail})` : ""}: ${line.price}`),
     "",
     ...totals.map(([label, value]) => `${label}: ${value}`),
-    TAX_NOTE,
+    ...taxSummary(order),
     "",
     "Lieferadresse:",
     ...address,
@@ -60,7 +60,7 @@ ${lines
   .join("\n")}
 ${totals.map(([label, value]) => `<tr><td style="padding:4px 0;border-top:1px solid #ddd">${escapeHtml(label)}</td><td style="padding:4px 0;border-top:1px solid #ddd;text-align:right">${escapeHtml(value)}</td></tr>`).join("\n")}
 </table>
-<p style="color:#666;font-size:13px">${escapeHtml(TAX_NOTE)}</p>
+<p style="color:#666;font-size:13px">${taxSummary(order).map(escapeHtml).join("<br>")}</p>
 <h2 style="font-size:16px">Lieferadresse</h2>
 <p>${address.map(escapeHtml).join("<br>")}</p>
 <p style="font-size:13px">${links.map(([label, url]) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`).join(" · ")}</p>

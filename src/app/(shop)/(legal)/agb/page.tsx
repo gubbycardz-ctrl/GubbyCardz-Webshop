@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CARD_CONDITIONS } from "@/modules/catalog";
 import { SHOP_OPERATOR } from "@/modules/legal";
-import { SHIPPING_NOTE, TAX_NOTE } from "@/modules/pricing";
+import { PRICE_NOTE } from "@/modules/pricing";
 import { MAX_ORDER_VALUE_CENTS, SHIPPING_COUNTRIES, shippingCostCents, SHIPPING_COUNTRY_CODES } from "@/modules/shipping";
 import { formatEuro } from "@/shared/money";
 import { Placeholder } from "../placeholder";
@@ -27,7 +27,7 @@ export default function TermsPage() {
 
       <h2>3. Preise</h2>
       <p>
-        {TAX_NOTE} {SHIPPING_NOTE}.
+        {PRICE_NOTE}
       </p>
 
       <h2>4. Versand</h2>

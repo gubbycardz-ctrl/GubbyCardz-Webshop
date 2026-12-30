@@ -1,5 +1,6 @@
 import { describeOffer } from "@/modules/catalog";
 import type { PricedCart } from "@/modules/cart";
+import { saleTaxScheme } from "@/modules/pricing";
 import { MAX_ORDER_VALUE_CENTS, exceedsMaxOrderValue, shippingCostCents } from "@/modules/shipping";
 import { formatEuro } from "@/shared/money";
 import type { CheckoutCustomer } from "./checkout-form";
@@ -39,6 +40,7 @@ export function buildOrder(input: { id: string; now: Date; customer: CheckoutCus
         description: describeOffer(offer),
         unitPriceCents: offer.priceCents,
         quantity,
+        taxScheme: saleTaxScheme(offer.taxScheme),
       })),
       subtotalCents: cart.subtotalCents,
       shippingCents,

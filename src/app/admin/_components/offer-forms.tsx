@@ -88,7 +88,7 @@ export function OfferFields({ productKind }: { productKind: ProductKind }) {
       <Field label="Stock">
         <input name="stock" required type="number" min={0} step={1} defaultValue={1} className={inputClass} />
       </Field>
-      <TaxSchemeField />
+      <TaxSchemeField defaultValue="standard" />
       <InternalsFields defaultOrigin="commercial" />
     </>
   );
@@ -154,7 +154,7 @@ function InternalsFields({ internals = {}, compact = false, defaultOrigin }: { i
   );
 }
 
-/** Shown to nobody yet: it only matters once the shop leaves the small-business scheme (§ 19 UStG). */
+/** Decides the VAT note customers see: only "margin" (bought from private sellers, § 25a) differs. */
 function TaxSchemeField({ defaultValue }: { defaultValue?: string }) {
   return (
     <Field label="Tax scheme">
